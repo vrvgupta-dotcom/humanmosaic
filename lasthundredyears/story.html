@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Last Hundred Years: the story</title>
+<meta name="description" content="A tap-through story version of The Last Hundred Years: big numbers, guess-first questions and the six-test verdict, in about 10 minutes.">
+<link rel="canonical" href="https://humanmosaic.vikasgupta.world/lasthundredyears/story.html">
+<link rel="icon" href="/lasthundredyears/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="The Last Hundred Years">
+<meta property="og:title" content="The Last Hundred Years: the story">
+<meta property="og:description" content="A tap-through story version of The Last Hundred Years: big numbers, guess-first questions and the six-test verdict, in about 10 minutes.">
+<meta property="og:url" content="https://humanmosaic.vikasgupta.world/lasthundredyears/story.html">
+<meta property="og:image" content="https://humanmosaic.vikasgupta.world/lasthundredyears/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1015;--ink:#f4f1ea;--ink2:rgba(244,241,234,.78);--ink3:rgba(244,241,234,.18);--band:#1c2733;--acc:#8db8e0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font:17px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+.serif{font-family:"Source Serif 4",Georgia,"Times New Roman",serif}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;display:flex;justify-content:center;align-items:center}
+#story{position:relative;width:min(100%,500px);height:100%;background:var(--band);transition:background-color .45s;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+@media (min-width:700px) and (min-height:700px){#story{height:min(100% - 40px,900px);border-radius:20px;box-shadow:0 24px 90px rgba(0,0,0,.55)}}
+.top{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 16px 0;z-index:3;pointer-events:none}
+.segs{display:flex;gap:4px}
+.segs i{flex:1;height:3px;border-radius:2px;background:var(--ink3);transition:background .3s}
+.segs i.d{background:rgba(244,241,234,.75)}
+.segs i.n{background:var(--ink)}
+.bar2{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.bar2 button{pointer-events:auto;background:none;border:0;min-width:44px;min-height:44px;margin-right:-10px;display:grid;place-items:center;cursor:pointer;border-radius:10px}
+.bar2 svg{width:22px;height:22px}
+</style>
+<div id="stage">
+<div id="story" aria-live="polite">
+  <div class="top"><div class="segs" id="segs"></div><div class="bar2"><span id="epname">Start</span><button id="menuBtn" aria-label="Open contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+  <div id="cards"></div>
+
+<style>
+.card{position:absolute;inset:0;padding:calc(88px + env(safe-area-inset-top)) 26px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(16px);transition:opacity .3s,transform .35s,visibility 0s .35s}
+.card.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .35s}
+.card.back{transform:translateX(-16px)}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;scrollbar-width:none;padding-bottom:6px}
+.body::-webkit-scrollbar{display:none}
+.k{font-size:14px;font-weight:600;color:var(--acc);margin:0 0 12px}
+.h{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(28px,7.6vw,38px);line-height:1.12;margin:0 0 16px;text-wrap:balance}
+.big{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(58px,18vw,100px);line-height:.95;letter-spacing:-.02em;color:var(--acc);margin:0 0 14px;font-variant-numeric:lining-nums}
+.big.s{font-size:clamp(46px,13vw,72px)}
+.lab{font-size:20px;line-height:1.35;font-weight:500;margin:0 0 14px;text-wrap:pretty}
+.p{color:var(--ink2);margin:0 0 12px;max-width:40ch;text-wrap:pretty}
+.foot{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;font-size:13px;line-height:1.4;color:var(--ink2);padding-top:10px;border-top:1px solid var(--ink3)}
+.foot a{color:var(--ink);font-weight:600;white-space:nowrap;text-decoration:none;padding:12px 0 2px;border-bottom:1.5px solid var(--acc)}
+.ft .a{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(32px,9.5vw,50px);line-height:1;color:var(--ink2)}
+.ft .al{font-size:14px;color:var(--ink2);margin:6px 0 12px}
+.ft .arr{width:26px;height:26px;color:var(--acc);margin:0 0 10px}
+.ft .bl{font-size:14px;color:var(--ink2);margin:-6px 0 14px}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card.on .an{animation:up .5s both}
+.card.on .an2{animation:up .5s .15s both}
+.card.on .an3{animation:up .5s .3s both}
+</style>
+
+<style>
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;width:min(100%,220px);margin:4px 0 16px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--ink3);transition:background .25s}
+.dots i.f{background:var(--acc)}
+.dots i.g{background:var(--ink)}
+.dots2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:6px 0 14px}
+.dots2 .dots{width:100%;gap:4px;margin:0 0 6px}
+.dots2 span{font-size:13.5px;color:var(--ink2)}
+.dots2 b{display:block;font-size:20px;color:var(--ink)}
+.legend{display:grid;gap:6px;font-size:14.5px;margin:0 0 12px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:50%;flex:none}
+.bars{margin:6px 0 12px}
+.br{margin:0 0 13px}
+.br .t{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;line-height:1.3;margin-bottom:6px}
+.br .t b{font-weight:600}
+.br .t span{color:var(--ink2);text-align:right}
+.trk{height:12px;background:var(--ink3);border-radius:6px;position:relative}
+.fill{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--acc);border-radius:6px;transition:width 1s cubic-bezier(.2,.7,.2,1),left 1s cubic-bezier(.2,.7,.2,1)}
+.tgt{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.tgt::after{content:attr(data-l);position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11.5px;color:var(--ink2);white-space:nowrap}
+.scale{font-size:12.5px;color:var(--ink2);margin:-4px 0 12px}
+.nine{display:grid;grid-template-columns:repeat(3,52px);gap:12px;margin:8px 0 18px}
+.nine i{width:52px;height:52px;border-radius:50%;border:2px solid var(--acc);background:transparent;transition:background .3s}
+.nine i.x{background:var(--acc)}
+.stripes{display:flex;gap:6px;height:min(24vh,190px);margin:0 0 26px;align-items:flex-end}
+.stripes i{flex:1;height:100%;border-radius:3px;transform-origin:bottom}
+.stripes i.dim{opacity:.22}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.card.on .stripes i{animation:grow .7s cubic-bezier(.2,.7,.2,1) both}
+.ls{list-style:none;padding:0;margin:4px 0 12px}
+.ls li{padding:12px 0;border-top:1px solid var(--ink3);font-size:16.5px;line-height:1.4}
+.ls li b{display:block;color:var(--acc);font-size:14px;margin-bottom:2px}
+</style>
+
+<style>
+.opts{display:grid;gap:10px;margin:18px 0 8px}
+.opt{font-weight:600;font-size:17px;background:rgba(255,255,255,.07);border:1.5px solid rgba(244,241,234,.3);border-radius:14px;padding:13px 16px;text-align:left;min-height:52px;cursor:pointer;transition:background .2s,opacity .2s,padding .2s}
+.opt:hover{background:rgba(255,255,255,.13)}
+.card.shown .opt{padding:8px 16px;min-height:44px;cursor:default}
+.opt.right{background:var(--acc);border-color:var(--acc);color:#10151a}
+.opt.wrong{opacity:.55}
+.opt.wrong::after{content:"  ✕";font-weight:400}
+.hint{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
+.card.shown .hint{display:none}
+.rev{display:none}
+.card.shown .rev{display:block;animation:up .45s both}
+.rev .h{font-size:clamp(24px,6.6vw,32px);margin:14px 0 10px}
+.vb{margin:8px 0 14px}
+.vr{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--ink3);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.card.on .vr{opacity:1;transform:none}
+.vr b{font-size:16px;font-weight:600}
+.vr b small{display:block;font-size:12.5px;font-weight:400;color:var(--ink2)}
+.vr span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;text-align:right;flex:none;max-width:52%}
+.v-no{background:rgba(255,255,255,.16)}
+.v-yes{background:var(--acc);color:#10151a}
+.v-mix{border:1.5px solid var(--acc);color:var(--acc)}
+.v-na{border:1.5px dashed rgba(244,241,234,.45);color:var(--ink2)}
+.btns{display:grid;gap:10px;margin:18px 0 6px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 18px;border-radius:14px;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer;border:1.5px solid rgba(244,241,234,.35);background:transparent;color:var(--ink)}
+.btn.pri{background:var(--ink);color:#10151a;border-color:var(--ink)}
+.tap{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);margin-top:6px}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.tap svg{width:18px;height:18px;animation:nudge 1.6s infinite}
+.cover .h{font-size:clamp(44px,13vw,64px);line-height:1;margin-bottom:18px}
+.part .big{font-size:clamp(64px,20vw,110px);color:var(--ink)}
+.part .pn{font-size:15px;font-weight:600;color:var(--acc);margin:0 0 6px}
+</style>
+
+<style>
+.menu{position:absolute;inset:0;z-index:6;background:rgba(9,13,17,.97);padding:calc(22px + env(safe-area-inset-top)) 22px 22px;display:none;flex-direction:column;overflow-y:auto}
+.menu.open{display:flex}
+.menu .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.menu .mh b{font-family:"Source Serif 4",Georgia,serif;font-size:24px}
+.menu .x{background:none;border:0;min-width:44px;min-height:44px;font-size:26px;cursor:pointer;color:var(--ink)}
+.menu ol{list-style:none;padding:0;margin:0 0 18px}
+.menu li button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ink3);padding:14px 2px;min-height:56px;cursor:pointer}
+.menu li i{width:14px;height:34px;border-radius:3px;flex:none}
+.menu li span{display:block;font-size:13px;color:var(--ink2)}
+.menu li strong{font-size:18px;font-weight:600}
+.menu li.cur strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.menu .help{font-size:14px;color:var(--ink2);margin:0 0 16px}
+.sidenav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(244,241,234,.3);background:rgba(255,255,255,.06);display:none;place-items:center;cursor:pointer;color:var(--ink)}
+.sidenav svg{width:22px;height:22px}
+@media (min-width:700px){.sidenav{display:grid}}
+#prevS{left:calc(50% - 250px - 76px)}
+#nextS{right:calc(50% - 250px - 76px)}
+.toast{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#10151a;font-weight:600;font-size:14.5px;padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .25s,transform .25s;z-index:7;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+  <div class="menu" id="menu" role="dialog" aria-label="Contents">
+    <div class="mh"><b>Contents</b><button class="x" id="menuX" aria-label="Close contents">×</button></div>
+    <p class="help">Tap the right side of a card to go on, the left side to go back. You can also swipe, or use the arrow keys.</p>
+    <ol id="mlist"></ol>
+    <a class="btn" id="fullBook" href="#">Read the full book, with every source</a>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+<button class="sidenav" id="prevS" aria-label="Previous card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="sidenav" id="nextS" aria-label="Next card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+{
+const CH = {
+  0:["00-overview","NtoWNf4Ya491EDkM8C2iaF"],1:["01-appearance-of-life","PCd5a4Ztn91DxKi9ort3ur"],2:["02-pace-of-change","AqjjciARDperrZkYaWeJzH"],
+  3:["03-life-and-health","UW32xUwjj8ojJGpngqZCCP"],4:["04-food-wealth-comfort","XJxN4S1B5bqucSyDobFP8R"],5:["05-knowledge-and-connection","5tyvv1VYy26nkPMGasBxer"],
+  6:["06-century-of-vulnerability","1mYKmKXTjUk5TDLcfMEmBA"],7:["07-record-of-catastrophes","X45jbHdaMyqYao9c9DWAWC"],8:["08-defenses-built","69vi3Ys1xmLGrMZpfFZaJm"],
+  9:["09-nature-at-risk","RY3ReFSBLqJui9gQWsXbm8"],10:["10-natures-catastrophes","KGdTi1A3kjVweXwBxbe3Le"],11:["11-nature-defended","6d8Absif3piteoaF7UDe7p"],
+  12:["12-work-inequality-population","1jr6Q32YgPvFsYBQH6tYXC"],13:["13-literacy-wisdom-knowledge","DFAdN794ZyHeWT8a4kC3Xa"],14:["14-mind-and-wellbeing","J8Saej9vWKQmGisMMhUqcn"],
+  15:["15-power-and-governance","EJ5PKKWM7v4VGHiMupbDkD"],16:["16-the-comparison","R4yN8R3eJXNBsQFDYdRv4c"],17:["17-what-would-change-the-balance","LfVYEPShYWdfJqf5Aduou2"]
+};
+const HOSTED = location.pathname.startsWith("/lasthundredyears/");
+const chUrl = n => HOSTED ? ("/lasthundredyears/" + (n === 0 ? "" : CH[n][0] + ".html")) : ("https://claude.ai/artifact/" + CH[n][1]);
+
+const EP = [
+  {n:"Start", bg:"#1c2733", acc:"#8db8e0", sw:"#8db8e0"},
+  {n:"Part 1 · The century", t:"The century", bg:"#22355a", acc:"#a9c2ee", sw:"#2f5b9c", sub:"How life looked, and how fast it changed", ch:[1,2]},
+  {n:"Part 2 · Gains", t:"Gains", bg:"#0d5247", acc:"#86dcc2", sw:"#0f6f5c", sub:"Health, food, wealth and knowledge", ch:[3,4,5]},
+  {n:"Part 3 · Exposure", t:"Exposure", bg:"#6e1c12", acc:"#ffb39d", sw:"#a8331d", sub:"The risks, the record and the defenses", ch:[6,7,8]},
+  {n:"Part 4 · Beyond humans", t:"Beyond humans", bg:"#2c4d15", acc:"#b5e38c", sw:"#3d7420", sub:"Wildlife, reefs, the planet and its repair", ch:[9,10,11]},
+  {n:"Part 5 · How people live", t:"How people live", bg:"#45244f", acc:"#ddb5ee", sw:"#6b3a80", sub:"Families, fairness, minds and power", ch:[12,13,14,15]},
+  {n:"Part 6 · The verdict", t:"The verdict", bg:"#1f2a36", acc:"#b3cde8", sw:"#365b80", sub:"Six tests, one answer, and what to watch", ch:[16,17]}
+];
+
+/* Every figure below is taken from the chapter named in its source line. */
+const C = [
+ {e:0,t:"cover"},
+ {e:0,t:"text",k:"The question",h:"Did the last hundred years make humanity more vulnerable than any century before?",p:["This story follows the evidence in a 17-chapter book. First the gains. Then the risks. Then the verdict."],ch:0,src:"The book's starting hypothesis"},
+ {e:0,t:"text",k:"How to read",h:"Tap the right side to go on. Tap the left side to go back.",p:["Some cards ask you to guess first. Every number comes from the book, and each card links to the chapter it came from."],tap:1},
+
+ {e:1,t:"part"},
+ {e:1,t:"quiz",k:"Getting around",q:"In the 1820s, how long did a sailing ship take to cross the Atlantic?",o:["About 5 hours","About 5 days","23 to 40 days"],a:2,rh:"23 to 40 days, on average.",rp:"A century later, in 1924, the fastest liner did it in 5 days. In 2020 the fastest airliner crossing took 5 hours.",viz:{t:"bars",cap:"Bar length is time taken",rows:[{l:"Sailing packet, 1820s",v:"23–40 days",lo:57.5,hi:100},{l:"Fastest liner, 1924",v:"5 days",hi:12.5},{l:"Fastest airliner, 2020",v:"5 hours",hi:.52}]},ch:1,src:"Chapter 1"},
+ {e:1,t:"fromto",k:"City life",a:"15%",al:"around 1900",b:"56%",bl:"in 2020",bn:56,bf:15,suf:"%",lab:"of the world's people lived in cities",dots:[15,56],p:"The two figures use different definitions of a city, so read the jump as rough.",ch:1,src:"Chapter 1"},
+ {e:1,t:"fromto",k:"Speeding up",a:"121 years",al:"to add the 2nd billion people (1805–1926)",b:"12 years",bl:"to add each of the 5th to 8th billions (1974–2022)",lab:"",ch:2,src:"Chapter 2"},
+ {e:1,t:"big",k:"Power",v:"×10",lab:"growth in world energy supply from 1900 to 2000",p:["The whole century before managed ×2.1."],ch:2,src:"Chapter 2"},
+ {e:1,t:"text",k:"A surprise",h:"Not everything sped up.",p:["A new household technology took anywhere from 6 to 43 years to go from 10% of US homes to about half, with no steady trend over time.","World output grew about 2.6% a year in both 1900–1925 and 1925–1950, on one reconstruction."],ch:2,src:"Chapter 2"},
+
+ {e:2,t:"part"},
+ {e:2,t:"quiz",k:"Childhood",q:"Two centuries ago, how many children died before age 15?",o:["1 in 20","1 in 5","About 1 in 2"],a:2,rh:"About 1 in 2.",rp:"By 2020 it was 4%.",viz:{t:"dots2",rows:[{l:"Two centuries ago",v:"about 50 in 100",n:50},{l:"2020",v:"4 in 100",n:4}]},ch:3,src:"Chapter 3"},
+ {e:2,t:"fromto",k:"Lifespan",a:"32",al:"years in 1900",b:"71",bl:"years in 2021",bn:71,bf:32,lab:"global life expectancy at birth",p:"WHO puts 2023 at 73.3 years.",ch:3,src:"Our World in Data, WHO · Chapter 3"},
+ {e:2,t:"big",k:"One disease, gone",v:"300 million",s:1,lab:"deaths from smallpox in the 20th century",p:["Then it was eradicated, certified in May 1980.","Routine vaccination is estimated to have prevented 154 million deaths in the last fifty years."],ch:3,src:"WHO · Chapter 3"},
+ {e:2,t:"fromto",k:"Dinner",a:"2,184",al:"in 1961",b:"3,006",bl:"in 2023",bn:3006,bf:2184,lab:"kilocalories of food supplied per person per day, worldwide",ch:4,src:"FAO · Chapter 4"},
+ {e:2,t:"fromto",k:"Poverty",a:"About 3 in 4",al:"in 1820",b:"About 8%",bl:"in the latest year",lab:"of the world's people in extreme poverty",dots:[75,8],p:"Two different methods and poverty lines, so compare with care.",ch:4,src:"Chapter 4"},
+ {e:2,t:"fromto",k:"Work",a:"3,168",al:"in 1870",b:"1,487",bl:"in 2023",bn:1487,bf:3168,lab:"hours worked per worker per year in France",ch:4,src:"Chapter 4"},
+ {e:2,t:"fromto",k:"Reading",a:"1 in 10",al:"in 1820",b:"About 88%",bl:"of adults now",lab:"of people able to read",dots:[10,88],ch:5,src:"Our World in Data, UNESCO · Chapter 5"},
+ {e:2,t:"fromto",k:"Online",a:"16%",al:"in 2005",b:"74%",bl:"in 2025",bn:74,bf:16,suf:"%",lab:"of the world's people using the internet",p:"About 6 billion people online, and 2.2 billion still offline.",ch:5,src:"ITU · Chapter 5"},
+ {e:2,t:"list",k:"The catch",h:"The gains are real. They are not shared evenly.",li:[["673 million","people faced hunger in 2024, 8.2% of the world."],["739 million","adults still lack basic literacy, almost two-thirds of them women."],["23% vs 94%","use the internet in low-income and in high-income countries."]],ch:4,src:"UN, UNESCO, ITU · Chapters 4 and 5"},
+
+ {e:3,t:"part"},
+ {e:3,t:"text",k:"The other side",h:"The same century built the means of global catastrophe.",p:["Weapons that can end cities in minutes, a changing climate, and systems that billions of people depend on at once."],ch:6,src:"Chapter 6"},
+ {e:3,t:"fromto",k:"Nuclear weapons",a:"70,300",al:"at the 1986 peak",b:"12,187",bl:"in January 2026",bn:12187,bf:70300,lab:"nuclear warheads in the world",p:"Far fewer than at the peak. Between 2,100 and 2,200 are on high alert.",ch:6,src:"FAS, SIPRI · Chapters 6 and 8"},
+ {e:3,t:"quiz",k:"The Doomsday Clock",q:"How close to “midnight” did scientists set the Doomsday Clock for 2026?",o:["5 minutes","100 seconds","85 seconds"],a:2,rh:"85 seconds. The closest it has ever been.",rp:"Four seconds closer than a year earlier. The Bulletin of the Atomic Scientists cited the end of New START among its reasons.",ch:6,src:"Bulletin of the Atomic Scientists · Chapter 6"},
+ {e:3,t:"big",k:"The worst case",v:"2–5 billion",s:1,lab:"possible deaths from famine after a nuclear war, in one 2022 study",p:["More than 2 billion after an India–Pakistan war. More than 5 billion after a US–Russia war.","It is a model scenario, not a forecast."],ch:6,src:"Nature Food · Chapter 6"},
+ {e:3,t:"fromto",k:"The air",a:"313 ppm",al:"in 1958",b:"432 ppm",bl:"at the May 2026 peak",bn:432,bf:313,suf:" ppm",lab:"carbon dioxide measured at Mauna Loa",p:"2025 was 1.43 °C warmer than pre-industrial times.",ch:6,src:"NOAA, WMO · Chapter 6"},
+ {e:3,t:"big",k:"Hidden dependence",v:"About half",s:1,lab:"of the world's people depend on synthetic nitrogen fertilizer for their food",p:["And about 92% of the most advanced computer chips are made in one place: Taiwan."],ch:6,src:"Chapter 6"},
+ {e:3,t:"quiz",k:"The record",q:"Which of these killed the largest share of the people it struck?",o:["World War II","The Black Death","COVID-19"],a:1,rh:"The Black Death: 30–60% of Europe.",rp:"World War II killed 3.0–3.7% of the world, and COVID-19 about 0.2%. The heaviest loss in the record came after 1492, in the Americas.",viz:{t:"bars",cap:"Share of the population lost (each against its own base)",rows:[{l:"Americas after 1492",v:"80–90%",lo:80,hi:90},{l:"Black Death, Europe",v:"30–60%",lo:30,hi:60},{l:"World War II, world",v:"3.0–3.7%",lo:3,hi:3.7},{l:"COVID-19, world",v:"about 0.2%",hi:.2}]},ch:7,src:"Chapter 7 (bases differ)"},
+ {e:3,t:"big",k:"Defenses",v:"Over 90%",s:1,lab:"fall in disaster death rates over the last century",p:["While the world's population grew about fourfold. Warning systems, forecasting and building rules did much of it.","The early figures are uncertain."],ch:8,src:"Chapter 8"},
+ {e:3,t:"text",k:"A defense lost",h:"In February 2026 the US and Russia were left without binding nuclear limits, for the first time in decades.",p:["New START had capped each side at 1,550 deployed warheads. By 15 December 2026 no replacement had been found. Russia says it will keep to the limits as long as the US does."],ch:17,src:"Chapters 6, 8 and 17"},
+
+ {e:4,t:"part"},
+ {e:4,t:"big",k:"Wildlife",v:"73%",cnt:73,suf:"%",lab:"average fall in monitored wildlife populations since 1970",p:["Across 35,803 populations of 5,790 species, from 1970 to 2022."],ch:9,src:"WWF Living Planet Report 2026 · Chapter 9"},
+ {e:4,t:"big",k:"Reefs",v:"84%",cnt:84,suf:"%",lab:"of the world's coral reef area hit by bleaching-level heat stress, early 2023 to mid-2025",p:["A 2025 report says warm-water reefs are passing their tipping point. They support nearly a billion people."],ch:9,src:"NOAA, Global Tipping Points Report · Chapters 6 and 9"},
+ {e:4,t:"nine",k:"The planet's safe limits",v:"7 of 9",lab:"planetary boundaries crossed, all at their highest recorded levels",p:"Ocean acidification was the latest to cross, in 2025. About 1 million species are threatened with extinction.",ch:9,src:"Planetary Health Check 2026, IPBES · Chapter 9"},
+ {e:4,t:"list",k:"Perspective",h:"Earth has lost far more before.",li:[["About 81%","of marine species, in the End-Permian extinction 252 million years ago."],["About 75%","of species, when the asteroid struck 66 million years ago."],["3 billion → 0","passenger pigeons. The last one died in 1914."]],ch:10,src:"Chapter 10"},
+ {e:4,t:"text",k:"A comeback",h:"Humpback whales came back.",p:["In the western South Atlantic they fell to a low of 440 in 1958. They have now reached 93% of their size before whaling."],ch:11,src:"Chapter 11"},
+ {e:4,t:"bars",k:"Protecting the planet",h:"The goal is 30% by 2030. We're not there yet.",rows:[{l:"Land protected",v:"17.6%",hi:44,tg:75},{l:"Ocean protected",v:"8.4%",hi:21,tg:75}],cap:"Scale 0–40%. The line marks the 30% target.",p:"Good news from the Amazon: deforestation alerts fell to 2,874 km² in the year to July 2026, the lowest since the series began in 2016.",ch:11,src:"Protected Planet Report 2024 · Chapter 11"},
+
+ {e:5,t:"part"},
+ {e:5,t:"fromto",k:"Families",a:"4.9",al:"in the 1950s",b:"2.3",bl:"in 2023",lab:"children per woman, worldwide",p:"The world reached 8.2 billion people in 2024. The UN projects a peak of 10.3 billion in the mid-2080s, then a slow decline.",ch:12,src:"UN · Chapter 12"},
+ {e:5,t:"fromto",k:"Childhood work",a:"246 million",al:"in 2000",b:"138 million",bl:"in 2024",lab:"children in child labour",ch:12,src:"ILO and UNICEF · Chapter 12"},
+ {e:5,t:"grid",k:"Who gets what",h:"The richest 10% take 53% of the world's income.",seg:[{n:53,c:"f",l:"Richest 10% of adults: 53%"},{n:8,c:"g",l:"Poorer half of adults: 8%"},{n:39,c:"",l:"The middle 40%: the rest"}],p:"Each dot is 1% of all income.",ch:12,src:"World Inequality Report 2026 · Chapter 12"},
+ {e:5,t:"quiz",k:"Brains",q:"Are people getting smarter or dumber?",o:["Smarter","Dumber","The evidence points both ways"],a:2,rh:"Both, depending on what you measure.",rp:"Test scores rose about 3 points a decade through the 20th century in the US. But average PISA maths fell 15 points from 2018 to 2022, and the share of Americans reading for pleasure on a given day fell by over 40% from 2003 to 2023.",ch:13,src:"Chapter 13"},
+ {e:5,t:"big",k:"Minds",v:"1.2 billion",s:1,lab:"people lived with a mental disorder in 2023, nearly 1 in 7",p:["Only a third of people with depression get formal care. Governments spend a median 2% of health budgets on mental health."],ch:14,src:"WHO · Chapter 14"},
+ {e:5,t:"big",k:"Loneliness",v:"1 in 6",lab:"people worldwide are affected by loneliness",p:["WHO links it to more than 871,000 deaths a year."],ch:14,src:"WHO · Chapter 14"},
+ {e:5,t:"big",k:"Power",v:"74%",cnt:74,suf:"%",lab:"of the world's people live in autocracies, about 6 billion",p:["Freedom House found global freedom declined in 2025 for the 20th year in a row."],ch:15,src:"V-Dem 2026, Freedom House · Chapter 15"},
+
+ {e:6,t:"part"},
+ {e:6,t:"text",k:"The verdict",h:"So: is this century unlike any other in making us vulnerable?",p:["The book tested the claim six ways, against the evidence in all the chapters."],ch:16,src:"Chapter 16"},
+ {e:6,t:"verdict",k:"Six tests",ch:16,src:"Chapter 16 (the author's reading of the tests)"},
+ {e:6,t:"text",k:"What has happened",h:"It is not the deadliest century.",p:["Measured as a share of people lost, the biggest losses came earlier. No event in the book's record from the last 100 years matches the 30–60% regional losses of the past. The highest is Bengal's famine, at 6.3% at the top of its range."],ch:16,src:"Chapter 16"},
+ {e:6,t:"text",k:"What could happen",h:"But it is the first century where human choices can reach the whole world.",p:["The book's conclusion: this is the first century in its record in which human choices carry measured or modelled effects at the scale of the whole world.","That is the author's judgment. The worst cases are models, not events."],ch:16,src:"Chapter 16"},
+ {e:6,t:"text",k:"The twist",h:"The gains and the risks came from the same place.",p:["Fertilizer, medicine, forecasting and trade raised living standards. They also built the dependence that leaves billions exposed at once.","That is the author's reading of the chapters."],ch:16,src:"Chapter 16"},
+ {e:6,t:"list",k:"What to watch",h:"What could still change the balance",li:[["March 2027","Plastics treaty talks resume in Nairobi."],["May 2027","The pandemic agreement's access annex is due at the World Health Assembly."],["December 2027","The EU's rules on high-risk AI start to apply."],["Now","No binding US–Russia nuclear limits. Russia's pledge is conditional."],["2.8 °C","projected warming this century on current policies."]],ch:17,src:"UNEP, WHO, UNEP INC · Chapter 17"},
+ {e:6,t:"end"}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arrow = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg>';
+const tapHint = '<div class="tap">Tap to continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>';
+const STRIPE_CH = [1,1,2,2,2,3,3,3,4,4,4,5,5,5,5,6,6];
+const stripes = cur => '<div class="stripes" aria-hidden="true">' + STRIPE_CH.map((e,i) => '<i class="' + (cur && cur !== e ? "dim" : "") + '" style="background:' + EP[e].sw + ';animation-delay:' + (i*35) + 'ms"></i>').join("") + "</div>";
+const dots = (n, cls) => '<div class="dots" aria-hidden="true">' + Array.from({length:100}, (_, i) => '<i data-i="' + i + '"' + (cls ? ' class="' + cls + '"' : "") + "></i>").join("") + "</div>";
+const ps = p => (Array.isArray(p) ? p : p ? [p] : []).map(x => '<p class="p an2">' + esc(x) + "</p>").join("");
+const foot = c => (c.ch !== undefined && c.src) ? '<div class="foot"><span>Source: ' + esc(c.src) + '</span><a href="' + chUrl(c.ch) + '" target="_blank" rel="noopener">' + (c.ch === 0 ? "Overview" : "Chapter " + c.ch) + " →</a></div>" : "";
+const barsHtml = (rows, cap) => '<div class="bars">' + rows.map(r => '<div class="br"><div class="t"><b>' + esc(r.l) + "</b><span>" + esc(r.v) + '</span></div><div class="trk"><div class="fill" data-lo="' + (r.lo || 0) + '" data-hi="' + r.hi + '"></div>' + (r.tg ? '<div class="tgt" style="left:' + r.tg + '%" data-l="30%"></div>' : "") + "</div></div>").join("") + "</div>" + (cap ? '<p class="scale">' + esc(cap) + "</p>" : "");
+
+function render(c, i) {
+  const ep = EP[c.e];
+  let h = "";
+  switch (c.t) {
+    case "cover":
+      h = '<div class="body cover">' + stripes(0) + '<p class="k an">An evidence book, told in taps</p><h1 class="h an">The Last Hundred Years</h1><p class="p an2">What a century of progress did to us, and whether it left us more exposed than ever before.</p><div class="btns an3"><button class="btn pri" data-act="next">Start the story</button><button class="btn" data-act="resume" hidden>Continue where you left off</button></div></div>';
+      break;
+    case "part":
+      h = '<div class="body part">' + stripes(c.e) + '<p class="pn an">' + esc(ep.n.split(" · ")[0]) + '</p><h2 class="big an">' + esc(ep.t) + '</h2><p class="lab an2">' + esc(ep.sub) + "</p>" + tapHint + "</div>";
+      break;
+    case "text":
+      h = '<div class="body"><p class="k an">' + esc(c.k) + '</p><h2 class="h an">' + esc(c.h) + "</h2>" + ps(c.p) + (c.tap ? tapHint : "") + "</div>";
+      break;
+    case "big":
+      h = '<div class="body"><p class="k an">' + esc(c.k) + '</p><div class="big an' + (c.s ? " s" : "") + '"' + (c.cnt ? ' data-cnt="' + c.cnt + '" data-from="0" data-suf="' + esc(c.suf || "") + '"' : "") + ">" + esc(c.v) + '</div><p class="lab an2">' + esc(c.lab) + "</p>" + ps(c.p) + "</div>";
+      break;
+    case "fromto":
+      h = '<div class="body ft"><p class="k an">' + esc(c.k) + '</p><div class="a an">' + esc(c.a) + '</div><p class="al an">' + esc(c.al) + "</p>" + arrow +
+          '<div class="big an2' + (c.b.length > 6 ? " s" : "") + '"' + (c.bn ? ' data-cnt="' + c.bn + '" data-from="' + c.bf + '" data-suf="' + esc(c.suf || "") + '"' : "") + ">" + esc(c.b) + '</div><p class="bl an2">' + esc(c.bl) + "</p>" +
+          (c.lab ? '<p class="lab an3">' + esc(c.lab) + "</p>" : "") + (c.dots ? '<div class="an3" data-dots="' + c.dots.join(",") + '">' + dots() + "</div>" : "") + ps(c.p) + "</div>";
+      break;
+    case "quiz": {
+      const viz = !c.viz ? "" : c.viz.t === "bars" ? barsHtml(c.viz.rows, c.viz.cap)
+        : '<div class="dots2">' + c.viz.rows.map(r => '<div data-dots="' + r.n + '">' + dots() + "<span><b>" + esc(r.v) + "</b>" + esc(r.l) + "</span></div>").join("") + "</div>";
+      h = '<div class="body"><p class="k an">' + esc(c.k) + '</p><h2 class="h an">' + esc(c.q) + '</h2><div class="opts an2">' + c.o.map((o, j) => '<button class="opt" data-opt="' + j + '">' + esc(o) + "</button>").join("") +
+          '</div><p class="hint">Pick one, or tap the right side to see the answer.</p><div class="rev"><h3 class="h">' + esc(c.rh) + '</h3><p class="p">' + esc(c.rp) + "</p>" + viz + "</div></div>";
+      break; }
+    case "list":
+      h = '<div class="body"><p class="k an">' + esc(c.k) + '</p><h2 class="h an">' + esc(c.h) + '</h2><ul class="ls an2">' + c.li.map(x => "<li><b>" + esc(x[0]) + "</b>" + esc(x[1]) + "</li>").join("") + "</ul></div>";
+      break;
+    case "nine":
+      h = '<div class="body"><p class="k an">' + esc(c.k) + '</p><div class="nine an" aria-hidden="true">' + Array.from({length:9}, (_, j) => '<i data-x="' + (j < 7 ? 1 : 0) + '"></i>').join("") + '</div><div class="big an">' + esc(c.v) + '</div><p class="lab an2">' + esc(c.lab) + "</p>" + ps(c.p) + "</div>";
+      break;
+    case "bars":
+      h = '<div class="body"><p class="k an">' + esc(c.k) + '</p><h2 class="h an">' + esc(c.h) + '</h2><div class="an2" style="margin-top:14px">' + barsHtml(c.rows, c.cap) + "</div>" + ps(c.p) + "</div>";
+      break;
+    case "grid": {
+      let k = 0; const cls = [];
+      c.seg.forEach(s => { for (let j = 0; j < s.n; j++) cls[k++] = s.c; });
+      h = '<div class="body"><p class="k an">' + esc(c.k) + '</p><h2 class="h an">' + esc(c.h) + '</h2><div class="an2" data-grid="' + cls.join(",") + '">' + dots() + '</div><div class="legend an3">' +
+          c.seg.map(s => '<span><i style="background:' + (s.c === "f" ? "var(--acc)" : s.c === "g" ? "var(--ink)" : "var(--ink3)") + '"></i>' + esc(s.l) + "</span>").join("") + "</div>" + ps(c.p) + "</div>";
+      break; }
+    case "verdict": {
+      const V = [["Realised loss","Has this century lost the largest share of people?","Not supported","v-no"],
+                 ["Size of the worst case","Could the worst case now exceed the past?","Supported as a model result only","v-yes"],
+                 ["Reach","Can human-made harm now cross the whole world?","Supported in kind, not in novelty","v-yes"],
+                 ["Reversibility","Are harms harder to undo?","Mixed","v-mix"],
+                 ["Dependence","Do more people rest on fewer systems?","Cannot be compared on these figures","v-na"],
+                 ["Defenses","Do defenses lag behind exposure?","Mixed","v-mix"]];
+      h = '<div class="body"><p class="k an">' + esc(c.k) + '</p><h2 class="h an">How the claim held up</h2><div class="vb">' +
+          V.map((v, j) => '<div class="vr" style="transition-delay:' + (250 + j * 220) + 'ms"><b>' + esc(v[0]) + "<small>" + esc(v[1]) + '</small></b><span class="' + v[3] + '">' + esc(v[2]) + "</span></div>").join("") + "</div></div>";
+      break; }
+    case "end":
+      h = '<div class="body">' + stripes(0) + '<p class="k an">The end</p><h2 class="h an">That\'s the story.</h2><p class="p an2">Each card came from a chapter with its full sources and limits. The book has the evidence behind every number, and the doubts too.</p><div class="btns an3"><a class="btn pri" href="' + chUrl(0) + '" target="_blank" rel="noopener">Read the full book</a>' +
+          (HOSTED ? '<a class="btn" href="/lasthundredyears/downloads/The-Last-Hundred-Years.epub" download>Download the e-book</a>' : "") +
+          '<button class="btn" data-act="copy">Copy link to share</button><button class="btn" data-act="restart">Start again</button></div></div>';
+      break;
+  }
+  return '<section class="card" data-i="' + i + '" aria-label="Card ' + (i + 1) + " of " + C.length + '">' + h + foot(c) + "</section>";
+}
+
+const story = document.getElementById("story");
+const cardsEl = document.getElementById("cards");
+cardsEl.innerHTML = C.map(render).join("");
+const cards = [...cardsEl.children];
+const segsEl = document.getElementById("segs");
+const epName = document.getElementById("epname");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur = -1;
+const timers = [];
+const store = {
+  get(){ try { return parseInt(localStorage.getItem("lhy-story") || "0", 10) || 0; } catch (e) { return 0; } },
+  set(v){ try { localStorage.setItem("lhy-story", String(v)); } catch (e) {} }
+};
+
+function countUp(el) {
+  const to = +el.dataset.cnt, from = +el.dataset.from, suf = el.dataset.suf || "";
+  const fmt = v => Math.round(v).toLocaleString("en-US") + suf;
+  if (reduce) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(), dur = 1100;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3; el.textContent = fmt(from + (to - from) * e); if (k < 1 && el.isConnected) requestAnimationFrame(step); };
+  el.textContent = fmt(from); requestAnimationFrame(step);
+}
+function fillDots(wrap, n, delay) {
+  const ds = wrap.querySelectorAll(".dots i");
+  ds.forEach(d => { d.className = ""; d.style.transitionDelay = "0ms"; });
+  const go = () => ds.forEach((d, i) => { d.style.transitionDelay = reduce ? "0ms" : (i * 9) + "ms"; d.className = i < n ? "f" : ""; });
+  timers.push(setTimeout(go, reduce ? 0 : delay));
+}
+function animate(card, reveal) {
+  timers.splice(0).forEach(clearTimeout);
+  card.querySelectorAll("[data-cnt]").forEach(countUp);
+  card.querySelectorAll("[data-dots]").forEach(w => {
+    const v = w.dataset.dots.split(",").map(Number);
+    if (w.closest(".rev") && !reveal) return;
+    fillDots(w, v[0], 350);
+    if (v.length > 1) timers.push(setTimeout(() => fillDots(w, v[1], 0), reduce ? 0 : 1700));
+  });
+  card.querySelectorAll("[data-grid]").forEach(w => {
+    const cls = w.dataset.grid.split(","), ds = w.querySelectorAll(".dots i");
+    ds.forEach(d => d.className = "");
+    timers.push(setTimeout(() => ds.forEach((d, i) => { d.style.transitionDelay = reduce ? "0ms" : (i * 10) + "ms"; d.className = cls[i] || ""; }), reduce ? 0 : 350));
+  });
+  card.querySelectorAll(".fill").forEach(f => {
+    if (f.closest(".rev") && !reveal) return;
+    f.style.left = "0"; f.style.width = "0";
+    timers.push(setTimeout(() => { const lo = +f.dataset.lo, hi = +f.dataset.hi; f.style.left = lo + "%"; f.style.width = Math.max(1.6, hi - lo) + "%"; }, reduce ? 0 : 300));
+  });
+  card.querySelectorAll(".nine i").forEach((d, j) => { d.className = ""; timers.push(setTimeout(() => { if (d.dataset.x === "1") d.className = "x"; }, reduce ? 0 : 300 + j * 140)); });
+}
+function segs(i) {
+  const e = C[i].e, mine = C.map((c, j) => [c, j]).filter(x => x[0].e === e);
+  segsEl.innerHTML = mine.map(x => '<i class="' + (x[1] < i ? "d" : x[1] === i ? "n" : "") + '"></i>').join("");
+  epName.textContent = EP[e].n;
+}
+function show(i, dir) {
+  i = Math.max(0, Math.min(C.length - 1, i));
+  if (i === cur) return;
+  const ep = EP[C[i].e];
+  story.style.setProperty("--band", ep.bg);
+  story.style.setProperty("--acc", ep.acc);
+  cards.forEach((c, j) => { c.classList.toggle("on", j === i); c.classList.toggle("back", j < i); c.inert = j !== i; });
+  cur = i; segs(i); if (i > 0) store.set(i);
+  const card = cards[i];
+  animate(card, card.classList.contains("shown"));
+  const b = card.querySelector(".body"); if (b) b.scrollTop = 0;
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+}
+function reveal(card, pick) {
+  const c = C[+card.dataset.i];
+  if (card.classList.contains("shown")) return;
+  card.classList.add("shown");
+  card.querySelectorAll(".opt").forEach((b, j) => { b.disabled = true; if (j === c.a) b.classList.add("right"); else if (j === pick) b.classList.add("wrong"); });
+  const rev = card.querySelector(".rev");
+  rev.querySelectorAll("[data-dots]").forEach(w => fillDots(w, +w.dataset.dots, 250));
+  rev.querySelectorAll(".fill").forEach(f => { f.style.width = "0"; timers.push(setTimeout(() => { const lo = +f.dataset.lo, hi = +f.dataset.hi; f.style.left = lo + "%"; f.style.width = Math.max(1.6, hi - lo) + "%"; }, reduce ? 0 : 250)); });
+  timers.push(setTimeout(() => { const b = card.querySelector(".body"); if (b && b.scrollHeight > b.clientHeight) b.scrollTo({top: b.scrollHeight, behavior: reduce ? "auto" : "smooth"}); }, 350));
+}
+function next() {
+  const card = cards[cur];
+  if (C[cur].t === "quiz" && !card.classList.contains("shown")) { reveal(card, -1); return; }
+  show(cur + 1, 1);
+}
+function prev() { show(cur - 1, -1); }
+
+/* tap and swipe */
+let sx = 0, sy = 0, st = 0, down = false;
+story.addEventListener("pointerdown", e => { if (e.button) return; down = true; sx = e.clientX; sy = e.clientY; st = Date.now(); });
+story.addEventListener("pointerup", e => {
+  if (!down) return; down = false;
+  if (menu.classList.contains("open")) return;
+  if (e.target.closest("button,a,.menu")) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { dx < 0 ? next() : prev(); return; }
+  if (Math.abs(dx) > 12 || Math.abs(dy) > 12 || Date.now() - st > 700) return;
+  const r = story.getBoundingClientRect();
+  (e.clientX - r.left) < r.width * 0.3 ? prev() : next();
+});
+story.addEventListener("pointercancel", () => { down = false; });
+document.addEventListener("keydown", e => {
+  if (menu.classList.contains("open")) { if (e.key === "Escape") closeMenu(); return; }
+  if (["ArrowRight","PageDown"].includes(e.key) || (e.key === " " && !e.target.closest("button,a"))) { e.preventDefault(); next(); }
+  else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === "Home") show(0, -1);
+  else if (e.key === "End") show(C.length - 1, 1);
+});
+document.getElementById("prevS").addEventListener("click", prev);
+document.getElementById("nextS").addEventListener("click", next);
+
+/* buttons inside cards */
+const toast = document.getElementById("toast");
+const say = t => { toast.textContent = t; toast.classList.add("on"); setTimeout(() => toast.classList.remove("on"), 1800); };
+cardsEl.addEventListener("click", e => {
+  const opt = e.target.closest(".opt");
+  if (opt && !opt.disabled) { reveal(opt.closest(".card"), +opt.dataset.opt); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const a = b.dataset.act;
+  if (a === "next") next();
+  else if (a === "resume") show(store.get(), 1);
+  else if (a === "restart") { cards.forEach(c => { c.classList.remove("shown"); c.querySelectorAll(".opt").forEach(o => { o.disabled = false; o.classList.remove("right","wrong"); }); }); show(0, -1); }
+  else if (a === "copy") {
+    const u = location.href.split("#")[0];
+    try { navigator.clipboard.writeText(u).then(() => say("Link copied"), () => say("Copy failed: " + u)); } catch (err) { say("Copy failed"); }
+  }
+});
+
+/* contents menu */
+const menu = document.getElementById("menu");
+const mlist = document.getElementById("mlist");
+document.getElementById("fullBook").href = chUrl(0);
+document.getElementById("fullBook").target = "_blank";
+function openMenu() {
+  const ce = C[cur].e;
+  mlist.innerHTML = EP.map((p, j) => '<li class="' + (j === ce ? "cur" : "") + '"><button data-ep="' + j + '"><i style="background:' + p.sw + '"></i><div><span>' + (j ? esc(p.n.split(" · ")[0]) : "Opening") + "</span><strong>" + esc(j ? p.t : "The question") + "</strong>" + (p.sub ? "<span>" + esc(p.sub) + "</span>" : "") + "</div></button></li>").join("");
+  menu.classList.add("open"); menu.querySelector(".x").focus();
+}
+function closeMenu() { menu.classList.remove("open"); document.getElementById("menuBtn").focus(); }
+document.getElementById("menuBtn").addEventListener("click", e => { e.stopPropagation(); openMenu(); });
+document.getElementById("menuX").addEventListener("click", closeMenu);
+mlist.addEventListener("click", e => { const b = e.target.closest("[data-ep]"); if (!b) return; const ep = +b.dataset.ep; menu.classList.remove("open"); show(C.findIndex(c => c.e === ep), 1); });
+
+/* start: a #part-N link opens that part; otherwise the cover, with a resume button */
+const m = /^#part-(\d)$/.exec(location.hash);
+const saved = store.get();
+if (saved > 0 && saved < C.length - 1) { const r = cards[0].querySelector('[data-act="resume"]'); if (r) r.hidden = false; }
+show(m ? Math.max(0, C.findIndex(c => c.e === +m[1])) : 0, 1);
+}
+</script>
+</body>
+</html>
