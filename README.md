@@ -2,6 +2,9 @@
 
 Static site served by GitHub Pages at https://humanmosaic.vikasgupta.world/ (see `CNAME`).
 
+- `index.html`: the root page, which links to the book.
+- `robots.txt`: allows all crawlers and lists the book's sitemap.
+
 ## The Last Hundred Years
 
 `lasthundredyears/` is the web book, served at
